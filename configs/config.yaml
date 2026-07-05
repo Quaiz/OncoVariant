@@ -1,0 +1,29 @@
+# Configuration file for DNA Variant Effect Prediction model
+
+paths:
+  base_dir: "D:/ThirdYearsInHell/miniproject/GenExpressionCancerRNA"
+  sequences_csv: "processed/sequences.csv"
+  filtered_variants_csv: "processed/filtered_variants.csv"
+  fasta_file: "Homo_sapiens.GRCh38.dna.primary_assembly.fa"
+  models_dir: "models"
+  reports_dir: "reports"
+  logs_dir: "logs"
+
+training:
+  epochs: 5
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 3                # early stopping patience (set to -1 to disable and run all epochs)
+  max_train_samples: 50000   # set to -1 for entire dataset
+  max_val_samples: 10000     # set to -1 for entire dataset
+  use_amp: true              # mixed precision training (FP16)
+  use_augmentation: true     # reverse complement augmentation (50% probability)
+
+model:
+  seq_len: 101
+  num_classes: 1
+  conv_channels: 128
+  conv_kernel: 9
+  lstm_hidden: 64
+  dropout: 0.3

@@ -1,0 +1,62 @@
+# GenExpression Cancer RNA .gitignore
+
+# 1. Large Biological Data & Databases (Exceeds GitHub limits)
+*.fa
+*.fa.fai
+*.gvf
+*.vcf
+*.db
+data/temp/
+processed/
+!processed/sequences.csv  # Only track if sequences.csv is a tiny sample, otherwise ignore entire processed/
+# To be safe, ignore all CSVs in processed
+processed/
+
+# 2. Python Environments and Cache
+genevenv/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# 3. Model Checkpoints & Weights
+models/*.pth
+models/*.pt
+models/*.h5
+
+# 4. Logs and Reports
+logs/
+*.log
+reports/loss_curve.png
+reports/*.png
+reports/*.pdf
+
+# 5. Frontend & Node.js Node modules
+frontend/node_modules/
+frontend/dist/
+frontend/.eslintcache
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.env
+frontend/.env.local
+
+# 6. IDEs & Editors Configuration
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# 7. OS specific files
+.DS_Store
+Thumbs.db
