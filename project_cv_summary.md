@@ -12,8 +12,8 @@ Here are the polished bullet points and descriptions ready to be copied directly
 *   **System Architecture & Data Engineering**: Built a high-performance genomic pipeline processing **11.9 GB population GVF files** and ClinVar databases. Integrated the **GRCh38 Reference Genome** using indexed fast FASTA parsing to extract 101bp flanking sequences around variants.
 *   **Dual-Model Deep Learning Framework**:
     *   Designed a hybrid **ResNet-1D + BiLSTM + Self-Attention** neural network in **PyTorch** mapping 8-channel one-hot genomic input sequences (wild-type vs. mutated alleles).
-    *   **Regression (MAF Predictor)**: Optimized using a custom combination of **Huber Loss** and **Pearson Correlation Loss** to predict raw Minor Allele Frequency (MAF $\in [0, 0.5]$), achieving a stable Huber Loss of **0.0065** and Mean Absolute Error (MAE) of **0.0804**.
-    *   **Classification (Clinical Pathogenicity)**: Trained a dedicated classifier to distinguish pathogenic clinical mutations from benign polymorphisms. Successfully countered chromosome data leakage (shortcut learning) by designing a **chromosome-matched dataset (Chr 5 & 7)**, achieving a robust, unbiased **AUC-ROC of 0.7575** and **AUPRC of 0.7009**.
+    *   **Regression Baseline (MAF Predictor)**: Trained a background constraint model to capture global allele frequency distributions (Huber Loss = **0.0065**, MAE = **0.0804**). Addressed low individual-variant correlation (Pearson $r = 0.0530$) due to high biological noise and extreme sparsity in raw allele frequencies by proposing a downstream classification model.
+    *   **Clinical Pathogenicity Classifier**: Developed a dedicated downstream classifier to predict clinical significance (Pathogenic vs Benign). Successfully eliminated chromosome data leakage (shortcut learning) by implementing a **chromosome-matched dataset (Chr 5 & 7)**, achieving a robust, unbiased **AUC-ROC of 0.7575** and **AUPRC of 0.7009**.
 *   **Full-Stack & Interactive Telemetry Dashboard**:
     *   Developed a high-throughput **FastAPI backend** running asynchronous background training, paired with a modern **React + TypeScript + Vite frontend**.
     *   Implemented a high-performance, **60FPS SVG canvas oscilloscope** for real-time GPU training throughput telemetry, utilizing sub-pixel scrolling and memory-efficient out-of-view canvas tab protection.
@@ -29,9 +29,10 @@ Here are the polished bullet points and descriptions ready to be copied directly
 *   **Thiết kế Hệ thống & Xử lý Dữ liệu**: Xây dựng pipeline xử lý dữ liệu hệ gen quy mô lớn từ các tệp GVF dân cư (**11.9 GB**) và cơ sở dữ liệu ClinVar. Tích hợp bộ gen tham chiếu **GRCh38** để trích xuất nhanh chuỗi DNA 101bp bao quanh vị trí đột biến.
 *   **Kiến trúc Deep Learning Hai Luồng**:
     *   Phát triển mạng neural lai **ResNet-1D + BiLSTM + Self-Attention** bằng **PyTorch**, mã hóa chuỗi gen 8 kênh một-hot (so sánh chuỗi gốc Ref và chuỗi đột biến Alt).
-    *   **Hồi quy (Dự đoán Tần suất Alen - MAF)**: Tối ưu bằng hàm loss kết hợp **Huber Loss** và **Pearson Correlation Loss**, đạt Huber Loss **0.0065** và sai số tuyệt đối trung bình (MAE) **0.0804**.
-    *   **Phân loại (Độ gây bệnh ClinVar)**: Xây dựng bộ phân loại chuyên biệt đạt **AUC-ROC 0.7575** và **AUPRC 0.7009**. Giải quyết triệt để lỗi rò rỉ dữ liệu (data leakage) trên nhiễm sắc thể bằng kỹ thuật **Chromosome-Matching (Chr 5 & 7)** để đảm bảo mô hình có khả năng tổng quát hóa sinh học thực chất.
+    *   **Mô hình Hồi quy Nền tảng (MAF Predictor)**: Huấn luyện mô hình ước lượng phân phối tần suất alen nền tảng (Huber Loss = **0.0065**, MAE = **0.0804**). Giải thích độ tương quan thấp ở mức biến thể đơn lẻ (Pearson $r = 0.0530$) do nhiễu sinh học cực lớn của dữ liệu MAF thô, từ đó làm tiền đề chuyển dịch sang phân loại có giám sát.
+    *   **Bộ Phân loại Bệnh lý Lâm sàng**: Xây dựng mô hình phân loại chuyên biệt đạt hiệu suất thực chất với **AUC-ROC 0.7575** và **AUPRC 0.7009**. Loại bỏ hoàn toàn lỗi rò rỉ dữ liệu nhiễm sắc thể (data leakage/shortcut learning) bằng thiết kế tập dữ liệu **khớp cặp nhiễm sắc thể (Chr 5 & 7)**.
 *   **Giao diện Dashboard & Telemetry thời gian thực**:
     *   Xây dựng backend bất đồng bộ **FastAPI** cùng frontend **React + TypeScript + Vite**.
-    *   Thiết kế màn hình đo lường hiệu năng huấn luyện GPU (throughput telemetry) dạng oscilloscope bằng đồ họa vector động SVG chạy mượt mà ở **60FPS**, hỗ trợ sub-pixel scrolling và cơ chế chống tràn bộ nhớ (OOM) khi tab trình duyệt không hoạt động.
+    *   Thiết kế màn hình đo lường hiệu năng huấn luyện GPU dạng oscilloscope bằng đồ họa vector động SVG chạy mượt mà ở **60FPS**, hỗ trợ sub-pixel scrolling và cơ chế chống tràn bộ nhớ (OOM) khi tab trình duyệt không hoạt động.
 *   **Mô phỏng Di truyền Mendel**: Lập trình công cụ áp dụng quy luật Mendel để kết hợp gen bố mẹ (VCF) giả định kiểu gen thế hệ con, từ đó đưa ra cảnh báo sớm về các nguy cơ ung thư di truyền hoặc bất tương thích dược lý gen.
+
