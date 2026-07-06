@@ -132,9 +132,11 @@ def main():
     # 6. Predict
     with torch.no_grad():
         ref_tensor, alt_tensor = ref_tensor.to(device), alt_tensor.to(device)
+        ref_input = torch.cat([ref_tensor, ref_tensor], dim=1)
+        alt_input = torch.cat([ref_tensor, alt_tensor], dim=1)
         
-        ref_pred, ref_attn = model(ref_tensor)
-        alt_pred, alt_attn = model(alt_tensor)
+        ref_pred, ref_attn = model(ref_input)
+        alt_pred, alt_attn = model(alt_input)
         
         ref_pred_val = ref_pred.item()
         alt_pred_val = alt_pred.item()
@@ -144,12 +146,11 @@ def main():
 
     # 7. Print Results
     print("\n--- Model Predictions ---")
-    # Convert predictions back from log-scale: log10(maf + 1e-5) -> 10^pred - 1e-5
-    ref_maf = 10**ref_pred_val - 1e-5
-    alt_maf = 10**alt_pred_val - 1e-5
+    ref_maf = ref_pred_val
+    alt_maf = alt_pred_val
     
-    print(f"Predicted Ref Log-MAF: {ref_pred_val:.4f} (Approx MAF: {max(0.0, ref_maf):.6f})")
-    print(f"Predicted Alt Log-MAF: {alt_pred_val:.4f} (Approx MAF: {max(0.0, alt_maf):.6f})")
+    print(f"Predicted Ref MAF: {ref_maf:.6f}")
+    print(f"Predicted Alt MAF: {alt_maf:.6f}")
     print(f"Variant Effect Score (VES): {ves:.6f}")
 
     # 8. Attention analysis (pooled 50 positions)

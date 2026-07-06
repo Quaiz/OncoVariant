@@ -474,12 +474,14 @@ async def analyze_patient_endpoint(
                 ref_seq, alt_seq = get_flanking_sequences(fasta, chrom, pos, end, ref, alt, strand)
                 ref_tensor = ds_loader.one_hot_encode(ref_seq).unsqueeze(0).to(device)
                 alt_tensor = ds_loader.one_hot_encode(alt_seq).unsqueeze(0).to(device)
+                ref_input = torch.cat([ref_tensor, ref_tensor], dim=1)
+                alt_input = torch.cat([ref_tensor, alt_tensor], dim=1)
                 
                 with torch.no_grad():
-                    ref_pred, _ = model(ref_tensor)
-                    alt_pred, _ = model(alt_tensor)
+                    ref_pred, _ = model(ref_input)
+                    alt_pred, _ = model(alt_input)
                     ves = abs(ref_pred.item() - alt_pred.item())
-                    alt_maf = max(0.0, 10**alt_pred.item() - 1e-5)
+                    alt_maf = max(0.0, alt_pred.item())
                     
                 is_driver = (gene_info is not None)
                 gene_name = gene_info["name"] if gene_info else (clinvar_rec["gene_symbol"] if clinvar_rec else "-")
@@ -611,12 +613,14 @@ def simulate_offspring_endpoint(req: OffspringSimRequest):
                 ref_seq, alt_seq = get_flanking_sequences(fasta, chrom, pos, end, ref, alt, strand)
                 ref_tensor = ds_loader.one_hot_encode(ref_seq).unsqueeze(0).to(device)
                 alt_tensor = ds_loader.one_hot_encode(alt_seq).unsqueeze(0).to(device)
+                ref_input = torch.cat([ref_tensor, ref_tensor], dim=1)
+                alt_input = torch.cat([ref_tensor, alt_tensor], dim=1)
                 
                 with torch.no_grad():
-                    ref_pred, _ = model(ref_tensor)
-                    alt_pred, _ = model(alt_tensor)
+                    ref_pred, _ = model(ref_input)
+                    alt_pred, _ = model(alt_input)
                     ves = abs(ref_pred.item() - alt_pred.item())
-                    alt_maf = max(0.0, 10**alt_pred.item() - 1e-5)
+                    alt_maf = max(0.0, alt_pred.item())
                     
                 if clinvar_rec:
                     gene_name = clinvar_rec["gene_symbol"]

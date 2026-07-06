@@ -97,18 +97,22 @@ class DNAStreamingDataset(IterableDataset):
                 if maf == 0.0 and random.random() > 0.15:
                     continue
                 
-                # Get the alternate sequence (representing the variant effect context)
+                ref_seq = seq_row[3]
                 alt_seq = seq_row[4]
-                if not alt_seq:
+                if not ref_seq or not alt_seq:
                     continue
                 
                 # DNA Data Augmentation: Random Reverse Complement (50% probability)
                 if self.use_augmentation and random.random() < 0.5:
+                    ref_seq = reverse_complement(ref_seq)
                     alt_seq = reverse_complement(alt_seq)
                 
-                # One-hot encode the sequence
-                x = one_hot_encode(alt_seq)
-                y = torch.tensor([math.log10(maf + 1e-5)], dtype=torch.float32)
+                # One-hot encode and concatenate Ref and Alt sequences (8 channels)
+                x_ref = one_hot_encode(ref_seq)
+                x_alt = one_hot_encode(alt_seq)
+                x = torch.cat([x_ref, x_alt], dim=0)
+                
+                y = torch.tensor([maf], dtype=torch.float32)
                 
                 yield x, y
                 

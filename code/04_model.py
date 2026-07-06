@@ -60,13 +60,16 @@ class DNAModel(nn.Module):
     """
     def __init__(self, seq_len: int = 101, num_classes: int = 1, 
                  conv_channels: int = 128, conv_kernel: int = 9, 
-                 lstm_hidden: int = 64, dropout: float = 0.3):
+                 lstm_hidden: int = 64, dropout: float = 0.3,
+                 in_channels: int = 8, scale_output: float = 0.5):
         super().__init__()
         self.seq_len = seq_len
+        self.in_channels = in_channels
+        self.scale_output = scale_output
         
         # 1. First Convolutional Layer
         self.conv = nn.Conv1d(
-            in_channels=4, 
+            in_channels=in_channels, 
             out_channels=conv_channels, 
             kernel_size=conv_kernel, 
             padding=conv_kernel // 2
@@ -92,20 +95,21 @@ class DNAModel(nn.Module):
         # 4. Attention pooling layer
         self.attention = Attention(hidden_dim=lstm_hidden * 2)
         
-        # 5. Dense (Fully Connected) head with mutation-site concatenation (4 one-hot channels)
+        # 5. Dense (Fully Connected) head with mutation-site concatenation (in_channels one-hot channels)
         self.fc = nn.Sequential(
-            nn.Linear(lstm_hidden * 2 + 4, 64),
+            nn.Linear(lstm_hidden * 2 + in_channels, 64),
             nn.ReLU(),
             nn.Dropout(dropout),
-            nn.Linear(64, num_classes)
+            nn.Linear(64, num_classes),
+            nn.Sigmoid()
         )
 
     def forward(self, x: torch.Tensor):
-        # x: (batch_size, 4, seq_len)
+        # x: (batch_size, in_channels, seq_len)
         
         # Extract mutation nucleotide (at center index of 101bp sequence: 50)
         center_idx = x.shape[-1] // 2
-        center_nuc = x[:, :, center_idx]  # shape: (batch_size, 4)
+        center_nuc = x[:, :, center_idx]  # shape: (batch_size, in_channels)
         
         # 1. Conv + ResNet
         out = self.conv(x)
@@ -127,8 +131,8 @@ class DNAModel(nn.Module):
         context, attn_weights = self.attention(out)  # context: (batch_size, lstm_hidden * 2)
         
         # 5. FC Head (Concatenating the mutation nucleotide)
-        combined = torch.cat([context, center_nuc], dim=1)  # (batch_size, lstm_hidden * 2 + 4)
-        prediction = self.fc(combined)  # (batch_size, num_classes)
+        combined = torch.cat([context, center_nuc], dim=1)  # (batch_size, lstm_hidden * 2 + in_channels)
+        prediction = self.fc(combined) * self.scale_output  # (batch_size, num_classes)
         
         return prediction, attn_weights
 
@@ -140,7 +144,7 @@ if __name__ == "__main__":
     model = DNAModel(seq_len=101, num_classes=1).to(device)
     print(model)
     
-    dummy_input = torch.randn(8, 4, 101).to(device)
+    dummy_input = torch.randn(8, 8, 101).to(device)
     output, attn = model(dummy_input)
     print("\nForward pass test:")
     print(f"Input shape:  {dummy_input.shape}")

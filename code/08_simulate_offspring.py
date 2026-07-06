@@ -293,14 +293,16 @@ def main():
             
             ref_tensor = ds_loader.one_hot_encode(ref_seq).unsqueeze(0).to(device)
             alt_tensor = ds_loader.one_hot_encode(alt_seq).unsqueeze(0).to(device)
+            ref_input = torch.cat([ref_tensor, ref_tensor], dim=1)
+            alt_input = torch.cat([ref_tensor, alt_tensor], dim=1)
             
             with torch.no_grad():
-                ref_pred, _ = model(ref_tensor)
-                alt_pred, _ = model(alt_tensor)
+                ref_pred, _ = model(ref_input)
+                alt_pred, _ = model(alt_input)
                 ref_val = ref_pred.item()
                 alt_val = alt_pred.item()
                 ves = abs(ref_val - alt_val)
-                alt_maf = max(0.0, 10**alt_val - 1e-5)
+                alt_maf = max(0.0, alt_val)
                 
             is_driver = (gene_type == "cancer")
             classification, _, _, desc = get_clinical_interpretation(ves, alt_maf, is_driver=is_driver)
