@@ -60,11 +60,11 @@ where index $t = 0$ (`[CLS]`) is excluded from masked global pooling.
 
 Using the frozen pretrained multi-species masked language model head $g_{\text{LM}}: \mathbb{R}^{H} \to \mathbb{R}^{V}$, the mean token log-probability over the central window $C$ estimates evolutionary sequence fitness:
 
-$$\text{LL}(S) = \frac{1}{|C|} \sum_{t \in C} \log \operatorname{softmax}\!\left(g_{\text{LM}}(\mathbf{h}_t(S))\right)_{x_t}$$
+$$\text{LL}(S) = \frac{1}{|C|} \sum_{t \in C} \log \mathrm{softmax}\left(g_{\text{LM}}(\mathbf{h}_t(S))\right)_{x_t}$$
 
 The normalized evolutionary Log-Likelihood Ratio shift is defined as:
 
-$$\Delta\text{LLR} = \frac{\operatorname{clip}\!\left(\text{LL}(S_{\text{alt}}) - \text{LL}(S_{\text{ref}}),\; -10,\; 10\right)}{5}$$
+$$\Delta\text{LLR} = \frac{\mathrm{clip}\left(\text{LL}(S_{\text{alt}}) - \text{LL}(S_{\text{ref}}),\; -10,\; 10\right)}{5}$$
 
 A negative $\Delta\text{LLR}$ indicates that the alternate allele is evolutionarily disfavored relative to the reference allele across conserved multi-species genomes.
 
