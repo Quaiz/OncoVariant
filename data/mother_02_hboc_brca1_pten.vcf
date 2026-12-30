@@ -1,0 +1,10 @@
+##fileformat=VCFv4.2
+##source=OncoVariant_MendelianCohort_GRCh38
+##description=Mother carrying Dominant BRCA1 (HBOC) & PTEN mutations
+##reference=GRCh38
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	MOTHER_02
+17	43057062	ov_brca1_1	T	TG	99	PASS	.	GT	0/1
+10	87894049	ov_pten_2	T	G	99	PASS	.	GT	0/1
+17	7668434	ov_tp53_3	T	G	99	PASS	.	GT	0/1
+X	154532411	ov_g6pd_4	C	T	99	PASS	.	GT	0/0

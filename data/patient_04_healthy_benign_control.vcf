@@ -1,0 +1,20 @@
+##fileformat=VCFv4.2
+##source=OncoVariant_ClinicalCohort_GRCh38
+##description=Healthy Control Profile — Pure Benign Polymorphisms on Cancer Panel (Low Risk)
+##reference=GRCh38
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Read Depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+17	7668434	ov_tp53_1	T	G	99	PASS	DP=65
+17	7670616	ov_tp53_2	G	A	99	PASS	DP=65
+17	7673523	ov_tp53_3	A	G	99	PASS	DP=65
+17	43092412	ov_brca1_4	C	T	99	PASS	DP=65
+17	43093010	ov_brca1_5	G	A	99	PASS	DP=65
+17	43093364	ov_brca1_6	T	C	99	PASS	DP=65
+13	32316402	ov_brca2_7	T	C	99	PASS	DP=65
+13	32316446	ov_brca2_8	A	C	99	PASS	DP=65
+10	87863158	ov_pten_9	T	C	99	PASS	DP=65
+10	87863409	ov_pten_10	C	G	99	PASS	DP=65
+5	112767388	ov_apc_11	G	C	99	PASS	DP=65
+5	112819272	ov_apc_12	C	T	99	PASS	DP=65
+7	55174025	ov_egfr_13	G	A	99	PASS	DP=65
+7	55174769	ov_egfr_14	C	T	99	PASS	DP=65

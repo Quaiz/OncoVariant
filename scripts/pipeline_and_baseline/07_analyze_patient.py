@@ -149,35 +149,35 @@ def get_clinical_interpretation(ves: float, alt_maf: float, is_driver: bool = Fa
     if is_driver:
         if impact_level == "high" or (impact_level == "medium" and rarity_level in ["rare", "ultra-rare"]):
             classification = "Có khả năng gây bệnh / Đột biến Driver (Likely Pathogenic - Driver Variant)"
-            description = "CẢNH BÁO LÂM SÀNG: Biến thể nằm trên gen sinh ung thư quan trọng và có mức tác động biểu hiện RNA đáng kể. Có nguy cơ cao ảnh hưởng nghiêm trọng đến chức năng ức chế khối u."
+            description = "CẢNH BÁO LÂM SÀNG: Biến thể nằm trên gen sinh ung thư quan trọng và có mức tác động biến đổi (VES) đáng kể. Có nguy cơ cao ảnh hưởng nghiêm trọng đến chức năng ức chế khối u."
         elif impact_level == "medium" or (impact_level == "low" and rarity_level in ["rare", "ultra-rare"]):
             classification = "Chưa rõ ý nghĩa lâm sàng (VUS - Theo dõi Driver)"
-            description = "Biến thể hiếm gặp nằm trên gen sinh ung thư đích nhưng có tác động biểu hiện RNA ở mức thấp đến trung bình. Khuyến nghị theo dõi định kỳ và kiểm tra lâm sàng bổ sung."
+            description = "Biến thể hiếm gặp nằm trên gen sinh ung thư đích nhưng có tác động biến đổi ở mức thấp đến trung bình. Khuyến nghị theo dõi định kỳ và kiểm tra lâm sàng bổ sung."
         else:
             classification = "Có khả năng lành tính (Likely Benign)"
-            description = "Biến thể tương đối phổ biến trên gen sinh ung thư với tác động biểu hiện RNA rất thấp, ít có khả năng gây bệnh lâm sàng."
+            description = "Biến thể tương đối phổ biến trên gen sinh ung thư với tác động biến đổi rất thấp, ít có khả năng gây bệnh lâm sàng."
     else:
         if impact_level == "low":
             if rarity_level in ["common", "uncommon"]:
                 classification = "Lành tính (Benign)"
-                description = "Biến thể xuất hiện tương đối phổ biến trong quần thể với ảnh hưởng biểu hiện gen cực thấp. Đây là đa hình tự nhiên."
+                description = "Biến thể xuất hiện tương đối phổ biến trong quần thể với ảnh hưởng biến đổi cực thấp. Đây là đa hình tự nhiên."
             else:
                 classification = "Có khả năng lành tính (Likely Benign)"
-                description = "Biến thể hiếm gặp nhưng có tác động biểu hiện RNA rất thấp, ít có khả năng thay đổi chức năng sinh học."
+                description = "Biến thể hiếm gặp nhưng có tác động biến đổi rất thấp, ít có khả năng thay đổi chức năng sinh học."
         elif impact_level == "medium":
             if rarity_level in ["common", "uncommon"]:
                 classification = "Có khả năng lành tính (Likely Benign)"
-                description = "Biến thể tương đối phổ biến có tác động biểu hiện trung bình, ít khả năng gây bệnh."
+                description = "Biến thể tương đối phổ biến có tác động biến đổi trung bình, ít khả năng gây bệnh."
             else:
                 classification = "Chưa rõ ý nghĩa lâm sàng (VUS - Variant of Uncertain Significance)"
-                description = "Biến thể hiếm gặp có tác động biểu hiện RNA ở mức trung bình. Chưa đủ bằng chứng để phân loại là lành tính hay gây bệnh."
+                description = "Biến thể hiếm gặp có tác động biến đổi ở mức trung bình. Chưa đủ bằng chứng để phân loại là lành tính hay gây bệnh."
         else:
             if rarity_level in ["common", "uncommon"]:
                 classification = "Chưa rõ ý nghĩa lâm sàng (VUS - Tác động cao phổ biến)"
-                description = "Biến thể phổ biến nhưng mô hình ghi nhận tác động biểu hiện RNA cao. Cần thêm dữ liệu chức năng để đánh giá."
+                description = "Biến thể phổ biến nhưng mô hình ghi nhận tác động biến đổi cao. Cần thêm dữ liệu chức năng để đánh giá."
             else:
                 classification = "Có khả năng gây bệnh / Nguy cơ cao (Likely Pathogenic)"
-                description = "CẢNH BÁO: Biến thể hiếm gặp có điểm tác động biểu hiện RNA cực kỳ cao. Khả năng cao gây ảnh hưởng nghiêm trọng đến chức năng sinh học của gen."
+                description = "CẢNH BÁO: Biến thể hiếm gặp có điểm tác động biến đổi (VES) cực kỳ cao. Khả năng cao gây ảnh hưởng nghiêm trọng đến chức năng sinh học của gen."
                 
     return classification, severity, rarity, description
 
@@ -358,7 +358,7 @@ def main():
         
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(f"# Báo cáo Chẩn đoán Gen Bệnh nhân: {vcf_path.name}\n\n")
-        f.write(f"Hệ thống đã phân tích bộ gen của bệnh nhân trên hệ tọa độ chuẩn **GRCh38** sử dụng mô hình học sâu **CNN-BiLSTM-Attention** dự báo tác động biểu hiện RNA của các biến thể đột biến.\n\n")
+        f.write(f"Hệ thống đã phân tích bộ gen của bệnh nhân trên hệ tọa độ chuẩn **GRCh38** sử dụng mô hình học sâu **CNN-BiLSTM-Attention** dự báo tác động biến thể (VES) và độ gây bệnh lâm sàng của các đột biến.\n\n")
         
         f.write("## 1. Kết quả Chẩn đoán Tổng quan\n\n")
         f.write(f"*   **Mức độ nguy cơ tích lũy**: **{general_risk}**\n")
@@ -390,12 +390,12 @@ def main():
                 
                 # Custom warnings
                 if r["classification"].startswith("Có khả năng gây bệnh"):
-                    f.write("*   **Khuyến nghị lâm sàng**: Đột biến này có tác động nghiêm trọng đến biểu hiện RNA. Cần chuyển bệnh nhân đến bác sĩ chuyên khoa di truyền ung thư để làm thêm các xét nghiệm chẩn đoán sinh thiết sâu và lên phương án theo dõi sàng lọc khối u định kỳ.\n")
+                    f.write("*   **Khuyến nghị lâm sàng**: Đột biến này có tác động nghiêm trọng đến chức năng sinh học của gen. Cần chuyển bệnh nhân đến bác sĩ chuyên khoa di truyền ung thư để làm thêm các xét nghiệm chẩn đoán sinh thiết sâu và lên phương án theo dõi sàng lọc khối u định kỳ.\n")
                 elif r["classification"].startswith("Chưa rõ ý nghĩa"):
                     f.write("*   **Khuyến nghị lâm sàng**: Biến thể nằm trong vùng xám lâm sàng. Khuyến nghị theo dõi sức khỏe tổng quát và thu thập tiền sử bệnh án gia đình.\n")
                 f.write("\n")
                 
-        f.write("\n*Báo cáo được tự động khởi tạo bởi Mô hình AI GenExpressionCancerRNA vào ngày 2026-07-05.*\n")
+        f.write("\n*Báo cáo được tự động khởi tạo bởi Hệ thống AI OncoVariant.*\n")
         
     print(f"Patient analysis complete! Report saved to: {out_path}")
 

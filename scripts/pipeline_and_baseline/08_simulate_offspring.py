@@ -130,35 +130,35 @@ def get_clinical_interpretation(ves: float, alt_maf: float, is_driver: bool = Fa
     if is_driver:
         if impact_level == "high" or (impact_level == "medium" and rarity_level in ["rare", "ultra-rare"]):
             classification = "Có khả năng gây bệnh / Đột biến Driver (Likely Pathogenic - Driver Variant)"
-            description = "CẢNH BÁO LÂM SÀNG: Biến thể nằm trên gen sinh ung thư quan trọng và có mức tác động biểu hiện RNA đáng kể. Có nguy cơ cao ảnh hưởng nghiêm trọng đến chức năng ức chế khối u."
+            description = "CẢNH BÁO LÂM SÀNG: Biến thể nằm trên gen sinh ung thư quan trọng và có mức tác động biến đổi (VES) đáng kể. Có nguy cơ cao ảnh hưởng nghiêm trọng đến chức năng ức chế khối u."
         elif impact_level == "medium" or (impact_level == "low" and rarity_level in ["rare", "ultra-rare"]):
             classification = "Chưa rõ ý nghĩa lâm sàng (VUS - Theo dõi Driver)"
-            description = "Biến thể hiếm gặp nằm trên gen sinh ung thư đích nhưng có tác động biểu hiện RNA ở mức thấp đến trung bình."
+            description = "Biến thể hiếm gặp nằm trên gen sinh ung thư đích nhưng có tác động biến đổi ở mức thấp đến trung bình."
         else:
             classification = "Có khả năng lành tính (Likely Benign)"
-            description = "Biến thể tương đối phổ biến trên gen sinh ung thư với tác động biểu hiện RNA rất thấp."
+            description = "Biến thể tương đối phổ biến trên gen sinh ung thư với tác động biến đổi rất thấp."
     else:
         if impact_level == "low":
             if rarity_level in ["common", "uncommon"]:
                 classification = "Lành tính (Benign)"
-                description = "Biến thể xuất hiện tương đối phổ biến trong quần thể với ảnh hưởng biểu hiện gen cực thấp."
+                description = "Biến thể xuất hiện tương đối phổ biến trong quần thể với ảnh hưởng biến đổi cực thấp."
             else:
                 classification = "Có khả năng lành tính (Likely Benign)"
-                description = "Biến thể hiếm gặp nhưng có tác động biểu hiện RNA rất thấp, ít có khả năng thay đổi chức năng sinh học."
+                description = "Biến thể hiếm gặp nhưng có tác động biến đổi rất thấp, ít có khả năng thay đổi chức năng sinh học."
         elif impact_level == "medium":
             if rarity_level in ["common", "uncommon"]:
                 classification = "Có khả năng lành tính (Likely Benign)"
-                description = "Biến thể tương đối phổ biến có tác động biểu hiện trung bình, ít khả năng gây bệnh."
+                description = "Biến thể tương đối phổ biến có tác động biến đổi trung bình, ít khả năng gây bệnh."
             else:
                 classification = "Chưa rõ ý nghĩa lâm sàng (VUS - Variant of Uncertain Significance)"
-                description = "Biến thể hiếm gặp có tác động biểu hiện RNA ở mức trung bình."
+                description = "Biến thể hiếm gặp có tác động biến đổi ở mức trung bình."
         else:
             if rarity_level in ["common", "uncommon"]:
                 classification = "Chưa rõ ý nghĩa lâm sàng (VUS - Tác động cao phổ biến)"
-                description = "Biến thể phổ biến nhưng mô hình ghi nhận tác động biểu hiện RNA cao."
+                description = "Biến thể phổ biến nhưng mô hình ghi nhận tác động biến đổi cao."
             else:
                 classification = "Có khả năng gây bệnh / Nguy cơ cao (Likely Pathogenic)"
-                description = "CẢNH BÁO: Biến thể hiếm gặp có điểm tác động biểu hiện RNA cực kỳ cao."
+                description = "CẢNH BÁO: Biến thể hiếm gặp có điểm tác động biến đổi (VES) cực kỳ cao."
                 
     return classification, severity, rarity, description
 

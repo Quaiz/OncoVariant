@@ -1,7 +1,8 @@
-# Configuration file for DNA Variant Effect Prediction model
+# Configuration file for OncoVariant — Clinical Genomic Variant Pathogenicity & Screening System
 
 paths:
-  base_dir: "D:/ThirdYearsInHell/miniproject/GenExpressionCancerRNA"
+  base_dir: "."
+  dataset_parquet: "processed/dataset.parquet"
   sequences_csv: "processed/sequences.csv"
   filtered_variants_csv: "processed/filtered_variants.csv"
   fasta_file: "Homo_sapiens.GRCh38.dna.primary_assembly.fa"

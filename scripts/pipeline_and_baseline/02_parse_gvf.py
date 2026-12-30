@@ -10,8 +10,7 @@ def parse_gvf() -> None:
     Read variants.csv using csv module, split multi-allelic variants,
     apply filters, and save to filtered_variants.csv.
     """
-    # Hardcode paths
-    base_dir = Path("D:/ThirdYearsInHell/miniproject/GenExpressionCancerRNA")
+    base_dir = Path(__file__).resolve().parent.parent
     input_path = base_dir / "processed" / "variants.csv"
     output_path = base_dir / "processed" / "filtered_variants.csv"
 

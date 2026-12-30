@@ -61,7 +61,7 @@ class DNAModel(nn.Module):
     def __init__(self, seq_len: int = 101, num_classes: int = 1, 
                  conv_channels: int = 128, conv_kernel: int = 9, 
                  lstm_hidden: int = 64, dropout: float = 0.3,
-                 in_channels: int = 8, scale_output: float = 0.5):
+                 in_channels: int = 8, scale_output: float = 2.0):
         super().__init__()
         self.seq_len = seq_len
         self.in_channels = in_channels

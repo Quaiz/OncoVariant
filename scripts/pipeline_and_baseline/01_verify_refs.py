@@ -14,8 +14,7 @@ def verify_refs() -> None:
     Raises:
         FileNotFoundError: If GVF file is missing.
     """
-    # Hardcode paths
-    base_dir = Path("D:/ThirdYearsInHell/miniproject/GenExpressionCancerRNA")
+    base_dir = Path(__file__).resolve().parent.parent
     gvf_path = base_dir / "1000GENOMES-phase_3.gvf"  # Changed to .gvf
     output_path = base_dir / "processed" / "variants.csv"
     chr_map_path = base_dir / "processed" / "chr_name_map.json"

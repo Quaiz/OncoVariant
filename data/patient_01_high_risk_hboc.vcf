@@ -1,0 +1,17 @@
+##fileformat=VCFv4.2
+##source=OncoVariant_ClinicalCohort_GRCh38
+##description=High-Risk Hereditary Breast & Ovarian Cancer (BRCA1/BRCA2 Pathogenic SNPs + Indels)
+##reference=GRCh38
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Read Depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+17	43057062	ov_brca1_1	T	TG	99	PASS	DP=65
+17	43094190	ov_brca1_2	A	AC	99	PASS	DP=65
+17	43051071	ov_brca1_3	A	C	99	PASS	DP=65
+17	43082434	ov_brca1_4	G	A	99	PASS	DP=65
+13	32332531	ov_brca2_5	A	AT	99	PASS	DP=65
+13	32333065	ov_brca2_6	T	TA	99	PASS	DP=65
+13	32316402	ov_brca2_7	T	C	99	PASS	DP=65
+13	32316446	ov_brca2_8	A	C	99	PASS	DP=65
+17	7668434	ov_tp53_9	T	G	99	PASS	DP=65
+17	7670616	ov_tp53_10	G	A	99	PASS	DP=65
+17	43045095	ov_brca1_11	T	C	99	PASS	DP=65

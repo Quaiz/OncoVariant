@@ -1,15 +1,17 @@
-# GenExpression Cancer RNA .gitignore
+# OncoVariant .gitignore
 
 # 1. Large Biological Data & Databases (Exceeds GitHub limits)
 *.fa
 *.fa.fai
 *.gvf
 *.vcf
+!data/patient_*.vcf
+!data/father_*.vcf
+!data/mother_*.vcf
+!data/*_sample.vcf
+!data/sample_*.vcf
 *.db
 data/temp/
-processed/
-!processed/sequences.csv  # Only track if sequences.csv is a tiny sample, otherwise ignore entire processed/
-# To be safe, ignore all CSVs in processed
 processed/
 
 # 2. Python Environments and Cache
@@ -33,8 +35,8 @@ models/*.h5
 # 4. Logs and Reports
 logs/
 *.log
-reports/loss_curve.png
 reports/*.png
+!reports/oncovariant_v2_benchmark.png
 reports/*.pdf
 
 # 5. Frontend & Node.js Node modules
@@ -57,6 +59,7 @@ frontend/.env.local
 *.swp
 *.swo
 
-# 7. OS specific files
+# 7. OS specific and local launcher files
 .DS_Store
 Thumbs.db
+*.local.bat

@@ -1,0 +1,11 @@
+##fileformat=VCFv4.2
+##source=OncoVariant_MendelianCohort_GRCh38
+##description=Healthy Mother (Benign baseline only)
+##reference=GRCh38
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	MOTHER_01
+17	7668434	ov_tp53_1	T	G	99	PASS	.	GT	0/1
+17	43092412	ov_brca1_2	C	T	99	PASS	.	GT	0/1
+11	5225606	ov_hbb_3	A	G	99	PASS	.	GT	0/0
+7	117530953	ov_cftr_4	G	C	99	PASS	.	GT	0/0
+X	154532411	ov_g6pd_5	C	T	99	PASS	.	GT	0/0

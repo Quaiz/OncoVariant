@@ -12,8 +12,7 @@ def extract_sequences() -> None:
     Extract sequence windows (±50bp) around variants from Homo_sapiens.GRCh38.dna.primary_assembly.fa,
     handling strand awareness and chromosome bounds correctly.
     """
-    # Hardcode paths
-    base_dir = Path("D:/ThirdYearsInHell/miniproject/GenExpressionCancerRNA")
+    base_dir = Path(__file__).resolve().parent.parent
     variants_path = base_dir / "processed" / "filtered_variants.csv"
     fasta_path = base_dir / "Homo_sapiens.GRCh38.dna.primary_assembly.fa"
     output_path = base_dir / "processed" / "sequences.csv"

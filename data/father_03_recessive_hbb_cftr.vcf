@@ -1,0 +1,10 @@
+##fileformat=VCFv4.2
+##source=OncoVariant_MendelianCohort_GRCh38
+##description=Father carrier of Recessive Beta-Thalassemia (HBB) & Cystic Fibrosis (CFTR)
+##reference=GRCh38
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	FATHER_03
+11	5225606	ov_hbb_1	A	G	99	PASS	.	GT	0/1
+7	117530953	ov_cftr_2	G	C	99	PASS	.	GT	0/1
+17	7668434	ov_tp53_3	T	G	99	PASS	.	GT	0/1
+X	154532411	ov_g6pd_4	C	T	99	PASS	.	GT	0/0

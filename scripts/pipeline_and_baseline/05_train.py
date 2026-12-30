@@ -135,6 +135,7 @@ def main():
     
     # Path resolution
     base_dir = Path(config.paths.base_dir)
+    parquet_path = base_dir / getattr(config.paths, "dataset_parquet", "processed/dataset.parquet")
     sequences_path = base_dir / config.paths.sequences_csv
     variants_path = base_dir / config.paths.filtered_variants_csv
     models_dir = base_dir / config.paths.models_dir
@@ -166,31 +167,36 @@ def main():
 
     # Datasets and loaders
     train_dataset = ds_loader.DNAStreamingDataset(
-        sequences_path, 
-        variants_path, 
+        parquet_path=parquet_path,
+        sequences_path=sequences_path, 
+        variants_path=variants_path, 
         mode="train", 
         max_samples=max_train_samples, 
-        use_augmentation=config.training.use_augmentation
+        use_augmentation=config.training.use_augmentation,
+        use_log1p=True
     )
     val_dataset = ds_loader.DNAStreamingDataset(
-        sequences_path, 
-        variants_path, 
+        parquet_path=parquet_path,
+        sequences_path=sequences_path, 
+        variants_path=variants_path, 
         mode="val", 
         max_samples=max_val_samples, 
-        use_augmentation=False
+        use_augmentation=False,
+        use_log1p=True
     )
     
     train_loader = DataLoader(train_dataset, batch_size=batch_size, num_workers=0)
     val_loader = DataLoader(val_dataset, batch_size=batch_size, num_workers=0)
 
-    # Instantiate Model
+    # Instantiate Model with scale_output=2.0 for log1p space
     model = DNAModel(
         seq_len=config.model.seq_len,
         num_classes=config.model.num_classes,
         conv_channels=config.model.conv_channels,
         conv_kernel=config.model.conv_kernel,
         lstm_hidden=config.model.lstm_hidden,
-        dropout=config.model.dropout
+        dropout=config.model.dropout,
+        scale_output=2.0
     ).to(device)
 
     # Optimizer, Loss and Scheduler
@@ -200,7 +206,7 @@ def main():
         lr=config.training.learning_rate, 
         weight_decay=config.training.weight_decay
     )
-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience=3, verbose=True)
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.1, patience=3)
     early_stopping = EarlyStopping(patience=config.training.patience, verbose=True)
 
     # AMP Precision Scaler

@@ -1,0 +1,21 @@
+##fileformat=VCFv4.2
+##source=OncoVariant_ClinicalCohort_GRCh38
+##description=Uncertain Significance (VUS) & Novel Cancer Gene Variants — AI NT-v2-50M Showcase
+##reference=GRCh38
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Read Depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+17	43076516	ov_brca1_1	T	A	99	PASS	DP=65
+17	43076558	ov_brca1_2	G	A	99	PASS	DP=65
+17	43076570	ov_brca1_3	T	C	99	PASS	DP=65
+17	7670658	ov_tp53_4	T	C	99	PASS	DP=65
+17	7673745	ov_tp53_5	T	A	99	PASS	DP=65
+17	7673772	ov_tp53_6	C	T	99	PASS	DP=65
+10	87863234	ov_pten_7	C	G	99	PASS	DP=65
+10	87863258	ov_pten_8	C	T	99	PASS	DP=65
+7	55173924	ov_egfr_9	G	C	99	PASS	DP=65
+7	55173976	ov_egfr_10	T	C	99	PASS	DP=65
+12	25209391	ov_kras_11	A	G	99	PASS	DP=65
+12	25209854	ov_kras_12	T	A	99	PASS	DP=65
+17	7669352	ov_tp53_13	A	G	99	PASS	DP=65
+13	32316594	ov_brca2_14	A	G	99	PASS	DP=65
+7	55020317	ov_egfr_15	C	T	99	PASS	DP=65

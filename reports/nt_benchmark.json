@@ -1,0 +1,91 @@
+{
+  "model": "InstaDeepAI/nucleotide-transformer-v2-50m-multi-species",
+  "architecture": "Siamese NT-v2-50M + LoRA (r=8) + Evolutionary LLR + Differential Fusion",
+  "window_size_bp": 510,
+  "split": {
+    "train_chroms": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "val_chroms": [
+      "8",
+      "9"
+    ],
+    "test_chroms": [
+      "21",
+      "22"
+    ],
+    "train_samples": 10000,
+    "val_samples": 2000,
+    "test_samples": 2000
+  },
+  "best_val_auc": 0.9383409999999999,
+  "test_metrics_chr21_22": {
+    "loss": 0.3285406916624024,
+    "auc_roc": 0.9330285,
+    "auprc": 0.9431368773498972,
+    "snp_only_auc_roc": 0.8971752669039146,
+    "snp_only_auprc": 0.8717541340646217,
+    "snp_only_count": 1522,
+    "f1": 0.8617801047120419,
+    "precision": 0.9043956043956044,
+    "sensitivity": 0.823,
+    "specificity": 0.913,
+    "num_samples": 2000
+  },
+  "baseline_cnn_bilstm_test_auc": 0.6058,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5149574216178281,
+      "val_loss": 0.4330575086531185,
+      "auc_roc": 0.8981905,
+      "snp_only_auc_roc": 0.8416601957570006,
+      "auprc": 0.9119318001207009,
+      "f1": 0.7687827606290041
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.35759229212999344,
+      "val_loss": 0.3444157061832292,
+      "auc_roc": 0.9242945,
+      "snp_only_auc_roc": 0.8803619874799882,
+      "auprc": 0.9341957267160048,
+      "f1": 0.8389154704944178
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.30652780621815073,
+      "val_loss": 0.32495265702406567,
+      "auc_roc": 0.9383409999999999,
+      "snp_only_auc_roc": 0.9045171742735805,
+      "auprc": 0.9444854572709487,
+      "f1": 0.8713272543059777
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2729506718454887,
+      "val_loss": 0.3385590006198202,
+      "auc_roc": 0.9334910000000001,
+      "snp_only_auc_roc": 0.8956611352372188,
+      "auprc": 0.9413306472765322,
+      "f1": 0.8625447112927951
+    }
+  ]
+}

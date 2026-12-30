@@ -1,0 +1,11 @@
+##fileformat=VCFv4.2
+##source=OncoVariant_MendelianCohort_GRCh38
+##description=Father carrying Dominant TP53 & BRCA2 mutations
+##reference=GRCh38
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	FATHER_02
+17	7673806	ov_tp53_1	C	A	99	PASS	.	GT	0/1
+13	32332531	ov_brca2_2	A	AT	99	PASS	.	GT	0/1
+17	43092412	ov_brca1_3	C	T	99	PASS	.	GT	0/1
+11	5225606	ov_hbb_4	A	G	99	PASS	.	GT	0/0
+X	154532411	ov_g6pd_5	C	T	99	PASS	.	GT	0/0

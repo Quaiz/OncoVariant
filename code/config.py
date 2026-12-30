@@ -18,17 +18,23 @@ def dict_to_namespace(d):
 
 def load_config(config_path: str = "configs/config.yaml") -> SimpleNamespace:
     """Load config file and return dot-accessible config namespace."""
+    project_root = Path(__file__).resolve().parent.parent
     path = Path(config_path)
     if not path.is_absolute():
         # Resolve path relative to project root (parent of code/ directory)
-        project_root = Path(__file__).resolve().parent.parent
         path = project_root / config_path
         
     if not path.exists():
         raise FileNotFoundError(f"Config file not found at: {path}")
         
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf-8") as f:
         config_dict = yaml.safe_load(f)
+
+    # Resolve relative base_dir against project root so the repo is portable
+    if "paths" in config_dict and "base_dir" in config_dict["paths"]:
+        base_dir_path = Path(config_dict["paths"]["base_dir"])
+        if not base_dir_path.is_absolute():
+            config_dict["paths"]["base_dir"] = str((project_root / base_dir_path).resolve())
         
     return dict_to_namespace(config_dict)
 

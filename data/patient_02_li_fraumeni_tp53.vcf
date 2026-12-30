@@ -1,0 +1,17 @@
+##fileformat=VCFv4.2
+##source=OncoVariant_ClinicalCohort_GRCh38
+##description=Li-Fraumeni & Colorectal Predisposition (TP53, APC, PTEN Pathogenic)
+##reference=GRCh38
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Read Depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+17	7673806	ov_tp53_1	C	A	99	PASS	DP=65
+17	7674191	ov_tp53_2	C	T	99	PASS	DP=65
+17	7674216	ov_tp53_3	C	A	99	PASS	DP=65
+5	112819100	ov_apc_4	C	CA	99	PASS	DP=65
+5	112835092	ov_apc_5	T	TA	99	PASS	DP=65
+10	87894049	ov_pten_6	T	G	99	PASS	DP=65
+10	87925557	ov_pten_7	T	C	99	PASS	DP=65
+7	55174025	ov_egfr_8	G	A	99	PASS	DP=65
+7	55174769	ov_egfr_9	C	T	99	PASS	DP=65
+12	25209618	ov_kras_10	A	C	99	PASS	DP=65
+12	25209843	ov_kras_11	A	G	99	PASS	DP=65
